@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pick a Restaurant</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .subtitle {
+    text-align: center;
+    color: rgba(255,255,255,0.9);
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+  }
+
+  .restaurant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+
+  .restaurant-card {
+    background: white;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .restaurant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  }
+
+  .restaurant-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .restaurant-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  .restaurant-type {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    font-style: italic;
+  }
+
+  .restaurant-description {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+  }
+
+  .button-group {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+  }
+
+  .select-btn {
+    width: 100%;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .select-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  .select-btn:active {
+    transform: scale(0.98);
+  }
+
+  .view-menu-btn {
+    width: 100%;
+    padding: 10px 24px;
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .view-menu-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: scale(1.05);
+  }
+
+  .view-menu-btn:active {
+    transform: scale(0.98);
+  }
+
+  #confirmationMessage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 50px 70px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    text-align: center;
+    z-index: 1000;
+    transition: transform 0.3s ease;
+  }
+
+  #confirmationMessage.show {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  #confirmationMessage h2 {
+    color: #667eea;
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+
+  #confirmationMessage p {
+    color: #666;
+    font-size: 1.1rem;
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    z-index: 999;
+  }
+
+  .overlay.show {
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+    
+    .restaurant-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="container">
+  <h1>Where should we go? 💕</h1>
+  <p class="subtitle">Pick your favorite spot for our Valentine's date!</p>
+
+  <div class="restaurant-grid">
+    
+    <div class="restaurant-card">
+      <h3 class="restaurant-name">The Club Tavern & Grill</h3>
+      <p class="restaurant-type">American Tavern</p>
+      <p class="restaurant-description">
+        I've never been to this one but I looked it up and they look like they have yummy food and fancy drinks!
+      </p>
+      <div class="button-group">
+        <button class="select-btn" onclick="selectRestaurant('The Club Tavern & Grill')">
+          Choose This One ❤️
+        </button>
+        <a href="https://www.google.com/search?gs_ssp=eJzj4tFP1zfMSDOOT6qqMDBgtFI1qDA1NjE1MTG2TElMNjNLNjK2MqhITDM3s0hMTE21SLWwMDQ29pIsyUhVSM4pTVIoSSxLLcpTSMxLUUgvyszJAQCcGhhP&q=the+club+tavern+and+grill" target="_blank" class="view-menu-btn">
+          View Menu 📋
+        </a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <h3 class="restaurant-name">Brigade</h3>
+      <p class="restaurant-type">Modern American</p>
+      <p class="restaurant-description">
+        This has the highest rating so I figured to add it here but I feel like Its gonna be packed on valentines. But its on main street so we can possibly go to the bars (before 9 obv)
+      </p>
+      <div class="button-group">
+        <button class="select-btn" onclick="selectRestaurant('Brigade')">
+          Choose This One ❤️
+        </button>
+        <a href="https://www.google.com/search?q=brigade+bozeman+menu" target="_blank" class="view-menu-btn">
+          View Menu 📋
+        </a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <h3 class="restaurant-name">Hokkaido Ramen</h3>
+      <p class="restaurant-type">Japanese Ramen House</p>
+      <p class="restaurant-description">
+        We've already talked about this but Imma be honest I dont like ramen that much but I love their boba and appetizers!
+      </p>
+      <div class="button-group">
+        <button class="select-btn" onclick="selectRestaurant('Hokkaido Ramen')">
+          Choose This One ❤️
+        </button>
+        <a href="https://www.google.com/search?q=hokkaido+ramen+bozeman+menu" target="_blank" class="view-menu-btn">
+          View Menu 📋
+        </a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+      <h3 class="restaurant-name">Copper Whiskey Bar & Grill</h3>
+      <p class="restaurant-type">Whiskey Bar & Steakhouse</p>
+      <p class="restaurant-description">
+        This ones a lil more pricey. I've been to this one and I kinda do like their food and their vibes fancy and cute. 
+      </p>
+      <div class="button-group">
+        <button class="select-btn" onclick="selectRestaurant('Copper Whiskey Bar & Grill')">
+          Choose This One ❤️
+        </button>
+        <a href="https://www.google.com/search?q=Copper+Whiskey+Bar+and+Grill+Bozeman" target="_blank" class="view-menu-btn">
+          View Menu 📋
+        </a>
+      </div>
+    </div>
+
+    <div class="restaurant-card">
+        <h3 class="restaurant-name">DIY steak and wine night</h3>
+        <p class="restaurant-type"></p>
+        <p class="restaurant-description">
+          Make our own steak and get wine! or food of your choice
+        </p>
+        <div class="button-group">
+          <button class="select-btn" onclick="selectRestaurant('DIY steak and wine night')">
+            Choose This One ❤️
+        </div>
+      </div>
+
+  </div>
+</div>
+
+<div id="confirmationMessage">
+  <h2>Perfect choice! 🎉</h2>
+  <p id="selectedRestaurant"></p>
+  <p style="margin-top: 10px; font-size: 0.9rem; color: #999;">Message sent!</p>
+</div>
+
+<script>
+function selectRestaurant(restaurantName) {
+  // Show confirmation
+  document.getElementById('selectedRestaurant').textContent = 
+    `Sebastian picked: ${restaurantName}`;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('confirmationMessage').classList.add('show');
+
+  // Send message (opens SMS or messaging app)
+  const message = `Hey Danie! I picked ${restaurantName} for our Valentine's date! Imma be a good boy and make a reservation now! `;
+  
+  // For mobile devices, this will open the messaging app
+  // You can change the phone number to yours
+  window.location.href = `sms:+14062238832?body=${encodeURIComponent(message)}`;
+  
+  // Alternative: open email instead
+  // window.location.href = `mailto:danshyn23@gmail.com?subject=Restaurant Choice&body=${encodeURIComponent(message)}`;
+}
+</script>
+
+</body>
+</html>

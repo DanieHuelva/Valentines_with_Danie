@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine's Question 💕</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffeaa7 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Floating hearts animation */
+  body::before,
+  body::after {
+    content: '💕';
+    position: absolute;
+    font-size: 3rem;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.3;
+  }
+
+  body::before {
+    top: 10%;
+    left: 20%;
+    animation-delay: 0s;
+  }
+
+  body::after {
+    content: '💖';
+    top: 60%;
+    right: 15%;
+    animation-delay: 3s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-20px) rotate(10deg);
+    }
+  }
+
+  .box {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 50px 40px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    position: relative;
+    width: 400px;
+    min-height: 300px;
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.5);
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    color: #ff6b9d;
+    font-size: 2rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+  }
+
+  .button-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 18px;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    position: relative;
+  }
+
+  #yesBtn {
+    background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+    color: white;
+    position: static;
+  }
+
+  #yesBtn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 25px rgba(86, 171, 47, 0.4);
+  }
+
+  #noBtn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    position: static;
+  }
+
+  #noBtn:hover {
+    background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+  }
+
+  #message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 60px 80px;
+    border-radius: 30px;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+    display: none;
+    z-index: 1000;
+    text-align: center;
+    border: 3px solid #ff6b9d;
+  }
+
+  #message.show {
+    display: block;
+    animation: popIn 0.5s ease forwards;
+  }
+
+  @keyframes popIn {
+    0% {
+      transform: translate(-50%, -50%) scale(0);
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+
+  #message h2 {
+    color: #ff6b9d;
+    margin: 0 0 20px 0;
+    font-size: 2.5rem;
+  }
+
+  #message img {
+    width: 250px;
+    height: auto;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  #message p {
+    color: #666;
+    font-size: 1.2rem;
+    margin-top: 15px;
+  }
+
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    z-index: 999;
+    backdrop-filter: blur(5px);
+  }
+
+  .overlay.show {
+    display: block;
+  }
+
+  /* Heart decorations */
+  .heart-decoration {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.2;
+  }
+
+  .heart-1 {
+    top: 10px;
+    left: 20px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .heart-2 {
+    top: 15px;
+    right: 25px;
+    animation: pulse 2s ease-in-out infinite 0.5s;
+  }
+
+  .heart-3 {
+    bottom: 15px;
+    left: 30px;
+    animation: pulse 2s ease-in-out infinite 1s;
+  }
+
+  .heart-4 {
+    bottom: 10px;
+    right: 20px;
+    animation: pulse 2s ease-in-out infinite 1.5s;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+  }
+
+  @media (max-width: 500px) {
+    .box {
+      width: 90%;
+      padding: 40px 30px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    #message {
+      padding: 40px 50px;
+    }
+
+    #message img {
+      width: 200px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="box">
+  <div class="heart-decoration heart-1">💕</div>
+  <div class="heart-decoration heart-2">💖</div>
+  <div class="heart-decoration heart-3">💗</div>
+  <div class="heart-decoration heart-4">💝</div>
+  
+  <h1>Valentine's with me? 💕</h1>
+
+  <div class="button-container">
+    <button id="yesBtn" onclick="showMessage()">Yes!</button>
+    <button id="noBtn" onmouseenter="moveNoAnywhere()">No</button>
+  </div>
+</div>
+
+<div id="message">
+  <h2>Yay! 💚</h2>
+  <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExaTA4eHZsbjg2aTR2NXZoZDA4cjR0bjg1dWNtajhjcWlwa2hnejE3aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ACeIDlMpgc4yOf1Lyt/giphy.gif" alt="Happy Gif">
+  <p>Let's pick a restaurant! 🍽️</p>
+  <a href="suggestions.html" style="display: inline-block; margin-top: 20px; padding: 15px 35px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 50px; font-weight: 600; transition: all 0.3s ease;">
+    Choose Restaurant →
+  </a>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('message').classList.add('show');
+}
+
+function moveNoAnywhere() {
+  const btn = document.getElementById("noBtn");
+  
+  const maxX = window.innerWidth - btn.offsetWidth - 20;
+  const maxY = window.innerHeight - btn.offsetHeight - 20;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  btn.style.position = 'fixed';
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
